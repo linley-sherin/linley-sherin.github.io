@@ -392,3 +392,4 @@ footer svg { width: 17px; height: 17px; fill: currentColor; }
   nav { gap: .8rem; }
   .brand { font-size: 1.05rem; }
 }
+.ss-beige .ss-img { background: #eadcc8; border-color: #eadcc8; }
