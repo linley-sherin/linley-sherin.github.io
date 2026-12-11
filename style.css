@@ -104,7 +104,7 @@ main section.first { padding-top: 1rem; }
 /* About: text + sidebar */
 .about-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 3rem; align-items: start; }
 .portrait {
-  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover;
   border-radius: 6px; margin-bottom: 1rem;
 }
 .about-grid p { margin: 0 0 1.1rem; }
@@ -350,4 +350,45 @@ footer svg { width: 17px; height: 17px; fill: currentColor; }
 @media (max-width: 600px) {
   .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .side { max-width: 280px; }
+}
+
+/* ---------- Rotating figures on research objectives ---------- */
+.slideshow { margin-top: 1.4rem; text-align: left; }
+.ss-track { display: grid; }
+.ss-slide {
+  grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden;
+  transition: opacity .6s ease, visibility .6s;
+}
+.ss-slide.on { opacity: 1; visibility: visible; }
+.ss-img {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 5 / 4;
+  background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 10px;
+}
+.ss-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+.ss-slide figcaption { font-size: .85rem; color: var(--muted); margin-top: .55rem; line-height: 1.45; }
+.ss-slide figcaption a { white-space: nowrap; }
+.ss-controls { display: flex; align-items: center; gap: .45rem; margin-top: .7rem; }
+.ss-controls button {
+  min-width: 36px; height: 36px; padding: 0 .6rem; border-radius: 18px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg); color: var(--accent); font: inherit; font-size: .9rem;
+}
+.ss-controls button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ss-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-count { font-size: .85rem; color: var(--muted); min-width: 3.6em; text-align: center; font-variant-numeric: tabular-nums; }
+.ss-pause { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .ss-slide { transition: none; } }
+
+/* Objective with figures: question on top, figures left of the text */
+.theme-row.with-ss { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.theme-row.with-ss .theme-body {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 2.2rem; align-items: start;
+}
+.theme-row.with-ss .slideshow { grid-row: 1 / span 2; margin-top: 0; }
+@media (max-width: 600px) {
+  .theme-row.with-ss .theme-body { display: block; }
+  .theme-row.with-ss .slideshow { max-width: 420px; margin-bottom: 1.4rem; }
+}
+@media (max-width: 420px) {
+  nav { gap: .8rem; }
+  .brand { font-size: 1.05rem; }
 }
